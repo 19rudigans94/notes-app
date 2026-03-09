@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Notes — приложение для заметок
 
-## Getting Started
+Десктопное приложение для заметок на Tauri v2 + Next.js 15 с поддержкой Markdown и Supabase.
 
-First, run the development server:
+## Технологии
+
+- **Desktop**: Tauri v2 (Rust) — оптимизировано для macOS (vibrancy, overlay title bar)
+- **Frontend**: Next.js 15 (App Router), TypeScript, Tailwind CSS
+- **UI**: Lucide Icons, glassmorphism
+- **Backend**: Supabase (Auth, PostgreSQL, Realtime)
+- **State**: TanStack Query
+
+## Установка
+
+```bash
+cd notes-app
+npm install
+```
+
+## Настройка
+
+1. Скопируйте `.env.local.example` в `.env.local` (или используйте существующий `.env.local`)
+2. Укажите `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_ANON_KEY` из Supabase Dashboard
+
+## Запуск
+
+### Веб-режим (без Tauri)
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Tauri (десктоп)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Требование**: Rust 1.88+ (обновите через `rustup update`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Установите Tauri CLI (если ещё не установлен)
+cargo install tauri-cli
 
-## Learn More
+# Запуск в режиме разработки
+npm run tauri dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Сборка
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm run tauri build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Структура проекта
 
-## Deploy on Vercel
+```
+notes-app/
+├── src/
+│   ├── app/           # Next.js App Router
+│   ├── components/     # React компоненты
+│   │   ├── auth/       # Авторизация
+│   │   └── notes/      # Заметки, редактор
+│   ├── lib/            # Supabase, утилиты
+│   └── types/          # TypeScript типы
+├── src-tauri/          # Rust backend
+└── ...
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Функции
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Авторизация Email/Password через Supabase Auth
+- Двухпанельный интерфейс (sidebar + редактор)
+- Markdown-редактор с превью в реальном времени
+- Realtime-синхронизация заметок
+- RLS-политики для защиты данных пользователей

@@ -1,0 +1,14 @@
+/Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/deps/libserde-03a97a73e3354ed2.rmeta: /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/build/serde-9e3267c1cd2e2080/out/private.rs
+
+/Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/deps/libserde-03a97a73e3354ed2.rlib: /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/build/serde-9e3267c1cd2e2080/out/private.rs
+
+/Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/deps/serde-03a97a73e3354ed2.d: /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/build/serde-9e3267c1cd2e2080/out/private.rs
+
+/Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/Users/rudiviktor/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/build/serde-9e3267c1cd2e2080/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/rudiviktor/Desktop/Test_Tauri/notes-app/src-tauri/target/release/build/serde-9e3267c1cd2e2080/out

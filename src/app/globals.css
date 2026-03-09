@@ -120,10 +120,93 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply bg-background text-foreground;
+    background: transparent;
+    @apply text-foreground;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Apple-inspired design tokens */
+:root {
+  --app-bg: #1c1c1e;
+  --app-bg-secondary: #2c2c2e;
+  --app-bg-tertiary: #3a3a3c;
+  --app-separator: rgba(84, 84, 88, 0.4);
+  --app-label: #ffffff;
+  --app-label-secondary: rgba(235, 235, 245, 0.6);
+  --app-label-tertiary: rgba(235, 235, 245, 0.4);
+  --app-blue: #0a84ff;
+  --app-blue-hover: #409cff;
+  --app-fill: rgba(120, 120, 128, 0.36);
+  --app-radius: 10px;
+  --app-radius-sm: 8px;
+}
+
+/* Prose — Apple Notes–style Markdown */
+.prose-apple {
+  font-size: 15px;
+  line-height: 1.47;
+  letter-spacing: -0.02em;
+  color: var(--app-label);
+}
+.prose-apple h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.6em;
+  color: var(--app-label);
+}
+.prose-apple h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  color: var(--app-label);
+}
+.prose-apple p {
+  margin-bottom: 0.6em;
+}
+.prose-apple ul, .prose-apple ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.6em;
+}
+.prose-apple ul { list-style-type: disc; }
+.prose-apple li { margin-bottom: 0.25em; }
+.prose-apple code {
+  font-size: 0.92em;
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: var(--app-fill);
+  color: var(--app-label);
+}
+.prose-apple pre {
+  padding: 12px 16px;
+  border-radius: var(--app-radius);
+  background: var(--app-bg-secondary);
+  overflow-x: auto;
+  margin-bottom: 0.6em;
+}
+.prose-apple pre code {
+  background: none;
+  padding: 0;
+}
+.prose-apple blockquote {
+  border-left: 3px solid var(--app-separator);
+  padding-left: 1em;
+  margin: 0.6em 0;
+  color: var(--app-label-secondary);
+}
+.prose-apple a {
+  color: var(--app-blue);
+  text-decoration: none;
+}
+.prose-apple a:hover {
+  text-decoration: underline;
 }

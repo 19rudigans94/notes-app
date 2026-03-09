@@ -37,13 +37,31 @@ export function AuthForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-950/80 p-4">
-      <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
-        <h1 className="mb-6 text-center text-2xl font-semibold text-white">Notes</h1>
+    <div
+      className="flex min-h-screen items-center justify-center px-4"
+      style={{ background: "var(--app-bg)" }}
+    >
+      <div className="w-full max-w-[400px]">
+        <h1
+          className="mb-2 text-[34px] font-semibold tracking-tight text-[var(--app-label)]"
+          style={{ letterSpacing: "-0.04em", lineHeight: 1.1 }}
+        >
+          Заметки
+        </h1>
+        <p
+          className="mb-10 text-[17px] text-[var(--app-label-secondary)]"
+          style={{ letterSpacing: "-0.022em" }}
+        >
+          Войдите, чтобы синхронизировать заметки между устройствами.
+        </p>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="mb-2 block text-sm font-medium text-zinc-300">
-              Email
+            <label
+              htmlFor="email"
+              className="mb-1.5 block text-[13px] font-medium text-[var(--app-label-tertiary)]"
+            >
+              Адрес электронной почты
             </label>
             <input
               id="email"
@@ -51,12 +69,17 @@ export function AuthForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              placeholder="you@example.com"
+              autoComplete="email"
+              className="w-full rounded-[var(--app-radius)] border-0 px-4 py-3 text-[17px] text-[var(--app-label)] placeholder-[var(--app-label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-blue)]"
+              style={{ background: "var(--app-bg-tertiary)" }}
+              placeholder="name@example.com"
             />
           </div>
           <div>
-            <label htmlFor="password" className="mb-2 block text-sm font-medium text-zinc-300">
+            <label
+              htmlFor="password"
+              className="mb-1.5 block text-[13px] font-medium text-[var(--app-label-tertiary)]"
+            >
               Пароль
             </label>
             <input
@@ -66,46 +89,56 @@ export function AuthForm() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              autoComplete={mode === "signIn" ? "current-password" : "new-password"}
+              className="w-full rounded-[var(--app-radius)] border-0 px-4 py-3 text-[17px] text-[var(--app-label)] placeholder-[var(--app-label-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-blue)]"
+              style={{ background: "var(--app-bg-tertiary)" }}
               placeholder="••••••••"
             />
           </div>
+
           {message && (
             <p
-              className={`text-sm ${
-                message.type === "success" ? "text-emerald-400" : "text-red-400"
-              }`}
+              className="text-[15px]"
+              style={{
+                color: message.type === "success" ? "#30d158" : "#ff453a",
+              }}
             >
               {message.text}
             </p>
           )}
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-600 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+            className="w-full rounded-[var(--app-radius)] py-3 text-[17px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            style={{ background: "var(--app-blue)" }}
           >
-            {loading ? "Загрузка..." : mode === "signIn" ? "Войти" : "Зарегистрироваться"}
+            {loading ? "Вход…" : mode === "signIn" ? "Войти" : "Создать аккаунт"}
           </button>
         </form>
-        <p className="mt-4 text-center text-sm text-zinc-400">
+
+        <p
+          className="mt-8 text-center text-[15px] text-[var(--app-label-secondary)]"
+          style={{ letterSpacing: "-0.02em" }}
+        >
           {mode === "signIn" ? (
             <>
               Нет аккаунта?{" "}
               <button
                 type="button"
                 onClick={() => setMode("signUp")}
-                className="text-blue-400 hover:underline"
+                className="font-medium text-[var(--app-blue)] hover:underline"
               >
                 Зарегистрироваться
               </button>
             </>
           ) : (
             <>
-              Есть аккаунт?{" "}
+              Уже есть аккаунт?{" "}
               <button
                 type="button"
                 onClick={() => setMode("signIn")}
-                className="text-blue-400 hover:underline"
+                className="font-medium text-[var(--app-blue)] hover:underline"
               >
                 Войти
               </button>
